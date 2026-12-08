@@ -107,8 +107,8 @@ export default function Hero() {
               </a>
 
               <a
-                href="/Jithin_t_Resume.pdf"
-                download="Jithin_t_Resume.pdf"
+                href="/jithin.t-resume.pdf"
+                download="jithin.t-resume.pdf"
                 className="border border-slate-300 px-7 py-4 text-xs font-bold uppercase tracking-widest text-slate-800 transition-all hover:border-cyan-500 hover:text-cyan-700 dark:border-white/20 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-400"
               >
                 Download Resume
