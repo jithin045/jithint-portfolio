@@ -1,17 +1,60 @@
 @import "tailwindcss";
 
-/* Crucial: Map the dark variant to the .dark class on the html element */
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Add this to ensure the browser UI matches your theme */
-:root {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.id-card-swing {
+  transform-origin: 50% 0%;
+  animation: lanyard-swing 5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.id-card-body-hinge {
+  transform-origin: 50% 0%;
+  animation: badge-hinge 5s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.5s infinite;
+  will-change: transform;
+}
+
+@keyframes lanyard-swing {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes badge-hinge {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .id-card-swing,
+  .id-card-body-hinge {
+    animation: none;
+    transform: rotate(0deg);
+  }
 }

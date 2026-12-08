@@ -4,63 +4,75 @@ import { motion } from "framer-motion";
 import Typewriter from "typewriter-effect";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight } from "react-icons/fi";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[92vh] bg-[#030712] text-neutral-100 flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden">
-      {/* Subtle background accents */}
-      <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-cyan-500/10 blur-[140px] rounded-full pointer-events-none" />
+    <section className="relative min-h-screen overflow-hidden bg-slate-50 px-6 pb-16 pt-28 text-slate-900 transition-colors duration-300 dark:bg-[#080b14] dark:text-white">
 
-      {/* Subtle grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.05] pointer-events-none" />
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-cyan-400/15 blur-[150px] dark:bg-cyan-500/10" />
 
-      <div className="max-w-6xl mx-auto w-full relative z-10">
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-indigo-400/15 blur-[150px] dark:bg-indigo-500/10" />
+
+      {/* Background Grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.06] dark:opacity-[0.04]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #64748b 1px, transparent 1px), linear-gradient(to bottom, #64748b 1px, transparent 1px)",
+          backgroundSize: "55px 55px",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
 
         {/* Availability Bar */}
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center justify-between border-b border-neutral-800 pb-6 mb-12 text-xs font-mono text-neutral-400 tracking-wider"
+          transition={{ duration: 0.7 }}
+          className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6 dark:border-white/10"
         >
           <div className="flex items-center gap-3">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
 
-            <span className="text-emerald-400 font-medium">
+            <span className="font-mono text-xs font-medium tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
               OPEN TO FULL-TIME OPPORTUNITIES
             </span>
           </div>
+
+          <span className="font-mono text-xs tracking-widest text-slate-500 dark:text-neutral-500">
+            KERALA, INDIA · OPEN TO RELOCATION
+          </span>
         </motion.div>
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+        {/* Main Hero Layout */}
+        <div className="grid min-h-[650px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-          {/* Left Content */}
+          {/* LEFT: INTRODUCTION */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="lg:col-span-8 flex flex-col items-start"
+            initial={{ opacity: 0, x: -35 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="order-2 flex flex-col items-start lg:order-1"
           >
+            <p className="mb-6 font-mono text-sm uppercase tracking-[0.3em] text-cyan-600 dark:text-cyan-400">
+              Hello, I'm
+            </p>
 
-            {/* Name */}
-            <h1 className="text-6xl sm:text-8xl font-black tracking-tighter text-white uppercase leading-none mb-6">
+            <h1 className="mb-6 whitespace-nowrap text-5xl font-black uppercase leading-none tracking-tighter sm:text-6xl md:text-7xl xl:text-[5.25rem]">
               Jithin{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">
+              <span className="bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text text-transparent dark:from-cyan-400 dark:to-indigo-400">
                 T
               </span>
             </h1>
 
-            {/* Role */}
-            <div className="text-lg sm:text-2xl font-mono text-cyan-400 mb-8 border-l-2 border-cyan-500 pl-4 py-1">
+            {/* Animated Role */}
+            <div className="mb-8 border-l-2 border-cyan-500 py-2 pl-4 font-mono text-lg text-cyan-700 dark:border-cyan-400 dark:text-cyan-300 sm:text-2xl">
               <Typewriter
                 options={{
                   strings: [
@@ -76,76 +88,42 @@ export default function Hero() {
               />
             </div>
 
-            {/* Recruiter-Friendly Summary */}
-            <p className="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
-              Full-Stack Developer experienced in building responsive web
-              applications, REST APIs, authentication systems, and
-              database-driven applications using React, Next.js, Node.js,
+            {/* Introduction */}
+            <p className="mb-10 max-w-xl text-base leading-8 text-slate-600 dark:text-neutral-400 sm:text-lg">
+              I build responsive web applications, REST APIs,
+              authentication systems, and database-driven
+              solutions using React, Next.js, Node.js,
               Express.js, and MongoDB.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-
+            {/* Action Buttons */}
+            <div className="flex flex-wrap gap-4">
               <a
                 href="#projects"
-                className="group px-7 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs uppercase tracking-widest transition-all flex items-center gap-3"
+                className="group flex items-center gap-3 bg-cyan-500 px-7 py-4 text-xs font-bold uppercase tracking-widest text-slate-950 transition-all hover:bg-cyan-400"
               >
-                <span>View Projects</span>
-
-                <FiArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                View Projects
+                <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
               <a
                 href="/Jithin_t_Resume.pdf"
                 download="Jithin_t_Resume.pdf"
-                className="px-7 py-4 bg-neutral-900/80 border border-neutral-700 text-neutral-200 font-semibold text-xs uppercase tracking-widest hover:border-cyan-400 hover:text-cyan-400 transition-all text-center"
+                className="border border-slate-300 px-7 py-4 text-xs font-bold uppercase tracking-widest text-slate-800 transition-all hover:border-cyan-500 hover:text-cyan-700 dark:border-white/20 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-400"
               >
                 Download Resume
               </a>
-
-            </div>
-          </motion.div>
-
-          {/* Right Content */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.2,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="lg:col-span-4 flex flex-col items-center lg:items-end"
-          >
-
-            {/* Profile Image */}
-            <div className="relative group mb-8">
-
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/40 to-indigo-500/40 blur-md rounded-full opacity-60 group-hover:opacity-80 transition duration-500" />
-
-              <div className="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-neutral-900 border border-neutral-700 p-2 overflow-hidden">
-                <div className="w-full h-full rounded-full bg-neutral-950 overflow-hidden">
-                  <img
-                    src="/image.png"
-                    alt="Jithin T"
-                    className="w-full h-full object-cover contrast-105 group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              </div>
-
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-6 text-neutral-400 font-mono text-xs uppercase tracking-widest">
-
+            <div className="mt-12 flex flex-wrap items-center gap-7 border-t border-slate-200 pt-7 dark:border-white/10">
               <a
                 href="https://github.com/jithin045"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-cyan-400 transition-colors flex items-center gap-1.5"
+                className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-cyan-600 dark:text-neutral-400 dark:hover:text-cyan-400"
               >
-                <FaGithub className="w-4 h-4" />
+                <FaGithub className="h-5 w-5" />
                 GitHub
               </a>
 
@@ -153,23 +131,168 @@ export default function Hero() {
                 href="https://www.linkedin.com/in/jithin-thaliyil"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-indigo-400 transition-colors flex items-center gap-1.5"
+                className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-cyan-600 dark:text-neutral-400 dark:hover:text-cyan-400"
               >
-                <FaLinkedin className="w-4 h-4" />
+                <FaLinkedin className="h-5 w-5" />
                 LinkedIn
               </a>
 
               <a
                 href="mailto:jithint4977@gmail.com"
-                className="hover:text-neutral-200 transition-colors flex items-center gap-1.5"
+                className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-cyan-600 dark:text-neutral-400 dark:hover:text-cyan-400"
               >
-                <HiOutlineMail className="w-4 h-4" />
+                <HiOutlineMail className="h-5 w-5" />
                 Email
               </a>
-
             </div>
           </motion.div>
 
+          {/* RIGHT: SWINGING ID CARD */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="order-1 flex min-h-[590px] items-start justify-center overflow-visible lg:order-2"
+          >
+            {/* Stationary anchor wrapper */}
+            <div className="relative flex w-full justify-center pt-2">
+
+              {/* Wall / Anchor Mount */}
+              <div className="absolute left-1/2 top-0 z-20 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 border-slate-400 bg-slate-200 shadow-md dark:border-neutral-500 dark:bg-neutral-700">
+                <div className="h-1.5 w-1.5 rounded-full bg-slate-600 dark:bg-neutral-300" />
+              </div>
+
+              {/* Swinging Assembly */}
+              <div className="id-card-swing relative flex flex-col items-center hover:[animation-play-state:paused]">
+
+                {/* Woven Lanyard Strap with Stitch Line */}
+                <div className="relative flex h-24 w-3 justify-center rounded-b-sm bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-inner dark:from-neutral-600 dark:via-neutral-700 dark:to-neutral-800">
+                  <div className="h-full w-[1px] border-l border-dashed border-cyan-400/50" />
+                </div>
+
+                {/* Split Ring */}
+                <div className="-my-1 z-10 h-3.5 w-3.5 rounded-full border-2 border-neutral-400 bg-transparent shadow-sm" />
+
+                {/* Metal Lobster Clasp */}
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="h-2.5 w-4 rounded-t-sm border border-neutral-400 bg-gradient-to-r from-neutral-300 via-white to-neutral-400 shadow" />
+                  <div className="flex h-5 w-8 items-center justify-center rounded-md border border-neutral-500 bg-gradient-to-b from-neutral-200 via-neutral-400 to-neutral-600 shadow-md">
+                    <div className="h-1.5 w-3 rounded-full bg-neutral-700/70" />
+                  </div>
+                </div>
+
+                {/* Hinged Identity Badge */}
+                <div className="id-card-body-hinge relative -mt-0.5 w-[285px] overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-b from-[#131c31] via-[#0f172a] to-[#0b101d] shadow-[0_30px_90px_rgba(0,0,0,0.45)] sm:w-[325px]">
+
+                  {/* Badge Slot Cutout */}
+                  <div className="flex justify-center pt-3">
+                    <div className="h-2 w-12 rounded-full border border-white/15 bg-slate-950/90 shadow-inner ring-2 ring-cyan-400/20" />
+                  </div>
+
+                  {/* Card Header */}
+                  <div className="mt-2.5 flex items-center justify-between border-y border-white/10 bg-gradient-to-r from-cyan-500/15 via-sky-500/10 to-indigo-500/15 px-5 py-3">
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.24em] text-cyan-300">
+                      ACCESS BADGE · DEV-01
+                    </span>
+
+                    <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                      Active
+                    </span>
+                  </div>
+
+                  {/* Profile Image */}
+                  <div className="relative mx-auto mt-5 h-52 w-52 overflow-hidden rounded-xl border border-cyan-400/30 bg-neutral-800 shadow-[0_0_30px_rgba(34,211,238,0.12)] sm:h-56 sm:w-56">
+                    <img
+                      src="/image.png"
+                      alt="Jithin T"
+                      className="h-full w-full object-cover"
+                    />
+
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 to-transparent" />
+                  </div>
+
+                  {/* Identity Details */}
+                  <div className="px-6 pb-5 pt-4 text-center">
+                    <h2 className="whitespace-nowrap text-2xl font-bold tracking-wide text-white">
+                      JITHIN T
+                    </h2>
+
+                    <p className="mt-1.5 font-mono text-xs tracking-[0.2em] text-cyan-400">
+                      FULL-STACK DEVELOPER
+                    </p>
+
+                    <div className="my-4 h-px bg-white/10" />
+
+                    <div className="flex items-center justify-between text-left">
+                      <div>
+                        <p className="text-[9px] uppercase tracking-widest text-neutral-500">
+                          Stack
+                        </p>
+                        <p className="mt-1 text-xs text-neutral-300">
+                          React · Node.js · Next.js
+                        </p>
+                      </div>
+
+                      <div className="text-right">
+                        <p className="text-[9px] uppercase tracking-widest text-neutral-500">
+                          Pass ID
+                        </p>
+                        <p className="mt-1 font-mono text-xs text-cyan-400">
+                          JT-2026
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Bottom Barcode Strip */}
+                    <div className="mt-4 flex h-6 items-end justify-between gap-[2px] rounded bg-white/95 px-3 py-1">
+                      <span className="h-full w-[2px] bg-slate-900" />
+                      <span className="h-3/4 w-[1px] bg-slate-900" />
+                      <span className="h-full w-[3px] bg-slate-900" />
+                      <span className="h-4/5 w-[1px] bg-slate-900" />
+                      <span className="h-full w-[2px] bg-slate-900" />
+                      <span className="h-2/3 w-[2px] bg-slate-900" />
+                      <span className="h-full w-[1px] bg-slate-900" />
+                      <span className="h-full w-[3px] bg-slate-900" />
+                      <span className="h-3/4 w-[2px] bg-slate-900" />
+                      <span className="h-full w-[1px] bg-slate-900" />
+                      <span className="h-4/5 w-[2px] bg-slate-900" />
+                      <span className="h-full w-[2px] bg-slate-900" />
+                      <span className="h-2/3 w-[1px] bg-slate-900" />
+                      <span className="h-full w-[3px] bg-slate-900" />
+                      <span className="h-3/4 w-[1px] bg-slate-900" />
+                      <span className="h-full w-[2px] bg-slate-900" />
+                    </div>
+                  </div>
+
+                  {/* Card Bottom Accent */}
+                  <div className="h-1.5 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500" />
+                </div>
+              </div>
+
+              {/* Floating Status Label */}
+              <div className="absolute right-0 top-48 hidden rounded-xl border border-slate-200 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-neutral-900/90 xl:block">
+                <p className="font-mono text-[9px] tracking-widest text-slate-500 dark:text-neutral-500">
+                  CURRENT STATUS
+                </p>
+
+                <p className="mt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  Available for hire
+                </p>
+              </div>
+
+              {/* Small Decorative Label */}
+              <div className="absolute -left-2 top-72 hidden rounded-lg border border-slate-200 bg-white/90 px-3 py-2 font-mono text-[9px] tracking-widest text-slate-500 shadow-lg dark:border-white/10 dark:bg-neutral-900/90 dark:text-neutral-400 xl:block">
+                CREATIVE DEVELOPER
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="mt-8 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500 dark:text-neutral-500">
+          <FiArrowDown className="animate-bounce" />
+          Scroll to explore
         </div>
       </div>
     </section>
